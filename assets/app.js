@@ -97,6 +97,8 @@ const CATS = ['Все', 'Бенто-торты', 'Торты', 'Капкейки
 const BENTO = [{ label: 'Бенто, 2-4 порции', k: 1 }];
 const BIG = [{ label: '1,5 кг', k: 1 }, { label: '2 кг', k: 1.33 }, { label: '3 кг', k: 2 }];
 
+const photo = (f, alt) => `<img src="assets/img/${f}" alt="${alt}" loading="lazy">`;
+
 const ITEMS = [
   { id: 'b1', cat: 'Бенто-торты', name: 'Бенто «С днём рождения»', price: 1700, tint: '#fdebe4', sizes: BENTO,
     art: cake({ side: '#fbe0e6', top: '#fff0f3', topping: 'candle', label: 'С ДР!', size: 17, ink: '#c0415b' }) },
@@ -106,12 +108,16 @@ const ITEMS = [
     art: cake({ side: '#fff3ea', top: '#fffaf4', topping: 'berries' }) },
   { id: 'b4', cat: 'Бенто-торты', name: 'Бенто «Сердечки»', price: 1700, tint: '#fbe4e4', sizes: BENTO,
     art: cake({ side: '#fde6e9', top: '#fff2f4', topping: 'hearts' }) },
-  { id: 't1', cat: 'Торты', name: 'Торт «Красный бархат»', price: 3200, tint: '#fbe6df', sizes: BIG, tall: true,
-    art: cake({ side: '#b73a4a', top: '#fff8f0', topping: 'berries', tall: true, layer: '#fff5ea', drip: '#fff8f0' }) },
-  { id: 't2', cat: 'Торты', name: 'Торт «Фисташковый»', price: 3400, tint: '#e6efdc', sizes: BIG, tall: true,
-    art: cake({ side: '#b9d3a2', top: '#d8e8c8', topping: 'pistachio', tall: true, layer: '#f1f6e8' }) },
-  { id: 't3', cat: 'Торты', name: 'Торт «Праздничный»', price: 3000, tint: '#fdf0d8', sizes: BIG, tall: true,
-    art: cake({ side: '#fff1da', top: '#fffaf0', topping: 'sprinkles', tall: true, layer: '#f1a272' }) },
+  { id: 't1', cat: 'Торты', name: 'Торт «Клубничный фрезье»', price: 3400, tint: '#fbe6df', sizes: BIG,
+    art: photo('klubnichnyj.jpg', 'Торт с клубникой и кремом') },
+  { id: 't2', cat: 'Торты', name: 'Торт «Фисташковый»', price: 3600, tint: '#e6efdc', sizes: BIG,
+    art: photo('fistashkovyj.jpg', 'Фисташковый торт с клубникой') },
+  { id: 't3', cat: 'Торты', name: 'Торт «Шоколад и ягоды»', price: 3200, tint: '#f1e3d8', sizes: BIG,
+    art: photo('shokolad-yagody.jpg', 'Шоколадный торт с ягодами') },
+  { id: 't4', cat: 'Торты', name: 'Торт «Ванильный с ягодами»', price: 4500, tint: '#e8eefb', sizes: BIG,
+    art: photo('dvuhyarusnyj.jpg', 'Двухъярусный торт с ягодами') },
+  { id: 't5', cat: 'Торты', name: 'Торт «Клубника в шоколаде»', price: 3000, tint: '#f6e8dc', sizes: BIG,
+    art: photo('shokolad-klubnika.jpg', 'Торт с клубникой и шоколадной стружкой') },
   { id: 'c1', cat: 'Капкейки', name: 'Капкейки ягодные, 6 шт', price: 1650, tint: '#f4e9f3',
     sizes: [{ label: '6 шт', k: 1 }, { label: '9 шт', k: 1.45 }], art: cupcakes() },
   { id: 'p1', cat: 'Пирожные', name: 'Макаронс, 6 шт', price: 1200, tint: '#f3ecfa',
