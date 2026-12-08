@@ -101,7 +101,7 @@ const photo = (f, alt) => `<img src="assets/img/${f}" alt="${alt}" loading="lazy
 
 const ITEMS = [
   { id: 'b1', cat: 'Бенто-торты', name: 'Бенто «С днём рождения»', price: 1700, tint: '#fdebe4', sizes: BENTO,
-    art: cake({ side: '#fbe0e6', top: '#fff0f3', topping: 'candle', label: 'С ДР!', size: 17, ink: '#c0415b' }) },
+    art: photo('bento-dr.jpg', 'Бенто-торт «С днём рождения»') },
   { id: 'b2', cat: 'Бенто-торты', name: 'Бенто «Маме»', price: 1500, tint: '#eaf1e4', sizes: BENTO,
     art: cake({ side: '#fff7e9', top: '#fffdf6', topping: 'rosettes', label: 'Маме', size: 20 }) },
   { id: 'b3', cat: 'Бенто-торты', name: 'Бенто «Ягодный»', price: 1600, tint: '#e8eefb', sizes: BENTO,
@@ -119,7 +119,7 @@ const ITEMS = [
   { id: 't5', cat: 'Торты', name: 'Торт «Клубника в шоколаде»', price: 3000, tint: '#f6e8dc', sizes: BIG,
     art: photo('shokolad-klubnika.jpg', 'Торт с клубникой и шоколадной стружкой') },
   { id: 'c1', cat: 'Капкейки', name: 'Капкейки ягодные, 6 шт', price: 1650, tint: '#f4e9f3',
-    sizes: [{ label: '6 шт', k: 1 }, { label: '9 шт', k: 1.45 }], art: cupcakes() },
+    sizes: [{ label: '6 шт', k: 1 }, { label: '9 шт', k: 1.45 }], art: photo('kapkejki.jpg', 'Капкейки с клубникой и черникой') },
   { id: 'p1', cat: 'Пирожные', name: 'Макаронс, 6 шт', price: 1200, tint: '#f3ecfa',
     sizes: [{ label: '6 шт', k: 1 }, { label: '12 шт', k: 1.9 }], art: macarons() },
 ];
