@@ -4,92 +4,6 @@
 // Номер, на который уходят заявки (демо, формат 79XXXXXXXXX)
 const WHATSAPP = '79380012625';
 
-/* ---------- Рисованные десерты (без чужих фото) ---------- */
-
-const heart = (x, y, s, c) =>
-  `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -3C-4 -9-11 -3 0 7C11 -3 4 -9 0 -3Z" fill="${c}"/>`;
-
-const berry = (x, y, r, c) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .28}" fill="#fff" opacity=".55"/>`;
-
-const dollop = (x, y, c) =>
-  `<ellipse cx="${x}" cy="${y + 2}" rx="8" ry="5.5" fill="${c}"/>` +
-  `<ellipse cx="${x}" cy="${y - 2}" rx="5.5" ry="4.2" fill="${c}"/>` +
-  `<ellipse cx="${x}" cy="${y - 5}" rx="3" ry="2.6" fill="${c}"/>`;
-
-function cake(o) {
-  const h = o.tall ? 64 : 48, base = 150, top = base - h;
-  const plate = o.plate || '#e9c872';
-  let s = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Торт">`;
-  s += `<ellipse cx="100" cy="158" rx="90" ry="19" fill="#c9a24a" opacity=".55"/>`;
-  s += `<ellipse cx="100" cy="154" rx="90" ry="19" fill="${plate}"/>`;
-  s += `<path d="M40 ${top} v${h} a60 17 0 0 0 120 0 v-${h}z" fill="${o.side}"/>`;
-  s += `<path d="M40 ${top} v${h} a60 17 0 0 0 28 14 v-${h - 4}z" fill="#000" opacity=".06"/>`;
-  if (o.layer) s += `<path d="M40 ${top + h * .5} a60 17 0 0 0 120 0" fill="none" stroke="${o.layer}" stroke-width="6" opacity=".9"/>`;
-  s += `<ellipse cx="100" cy="${top}" rx="60" ry="17" fill="${o.top}"/>`;
-  s += `<ellipse cx="100" cy="${top - 2}" rx="52" ry="13" fill="#fff" opacity=".18"/>`;
-  if (o.drip) {
-    let d = '';
-    [[52, 14], [72, 22], [94, 12], [116, 24], [138, 15]].forEach(([x, l]) => {
-      d += `<path d="M${x - 7} ${top + 12} h14 v${l} a7 7 0 0 1 -14 0z" fill="${o.drip}"/>`;
-    });
-    s += d;
-  }
-  const t = o.topping;
-  if (t === 'berries') {
-    s += berry(86, top - 6, 7, '#c8324a') + berry(104, top - 10, 7.5, '#4a5fa8') + berry(120, top - 4, 7, '#c8324a') + berry(100, top + 2, 6, '#d94a62');
-    s += `<path d="M104 ${top - 17} q4 -9 12 -8" stroke="#4f8a4a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  }
-  if (t === 'rosettes') {
-    [[72, top - 2], [90, top + 6], [110, top + 6], [128, top - 2], [100, top - 8]].forEach(([x, y]) => s += dollop(x, y, '#fffaf0'));
-  }
-  if (t === 'hearts') {
-    [[78, top - 3, 1.2], [100, top + 3, 1.5], [122, top - 3, 1.2], [90, top - 9, .9], [112, top - 9, .9]].forEach(([x, y, k]) => s += heart(x, y, k, '#e0455f'));
-  }
-  if (t === 'sprinkles') {
-    const c = ['#f1a272', '#e0455f', '#7aa26d', '#f2c94c', '#5b86d6'];
-    for (let i = 0; i < 26; i++) {
-      const a = (i * 137.5) % 360, r = (i * 7) % 46;
-      const x = 100 + Math.cos(a) * r * 1.05, y = top + Math.sin(a) * r * .24;
-      s += `<rect x="${x}" y="${y}" width="7" height="2.6" rx="1.3" fill="${c[i % 5]}" transform="rotate(${(i * 47) % 180} ${x} ${y})"/>`;
-    }
-  }
-  if (t === 'pistachio') {
-    for (let i = 0; i < 30; i++) {
-      const a = (i * 137.5) % 360, r = (i * 5) % 50;
-      s += `<circle cx="${100 + Math.cos(a) * r}" cy="${top + Math.sin(a) * r * .25}" r="${2 + (i % 3)}" fill="${i % 2 ? '#8bb36b' : '#5f8a4c'}"/>`;
-    }
-    s += berry(100, top - 6, 7, '#c8324a');
-  }
-  if (t === 'candle') {
-    s += `<rect x="97" y="${top - 26}" width="6" height="26" rx="3" fill="#8fb9e8"/><path d="M100 ${top - 40} q6 8 0 13 q-6 -5 0 -13z" fill="#f4a63a"/>`;
-  }
-  if (o.label) {
-    s += `<text x="100" y="${top + 6}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="${o.size || 19}" fill="${o.ink || '#6b4a2e'}">${o.label}</text>`;
-  }
-  return s + `</svg>`;
-}
-
-function cupcakes() {
-  const cup = (x, c) =>
-    `<path d="M${x - 20} 120 h40 l-6 36 h-28z" fill="${c}"/><path d="M${x - 20} 120 h40" stroke="#000" opacity=".08" stroke-width="3"/>` +
-    `<ellipse cx="${x}" cy="118" rx="23" ry="10" fill="#fff6e6"/><ellipse cx="${x}" cy="106" rx="18" ry="9" fill="#fffaf0"/><ellipse cx="${x}" cy="95" rx="12" ry="7" fill="#fff6e6"/>` +
-    berry(x, 85, 6.5, '#c8324a');
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Капкейки">
-    <ellipse cx="100" cy="164" rx="92" ry="16" fill="#c9a24a" opacity=".5"/><ellipse cx="100" cy="160" rx="92" ry="16" fill="#e9c872"/>
-    ${cup(52, '#7aa26d')}${cup(100, '#f1a272')}${cup(148, '#7aa26d')}</svg>`;
-}
-
-function macarons() {
-  const mac = (x, y, c, f) =>
-    `<rect x="${x - 24}" y="${y - 17}" width="48" height="13" rx="8" fill="${c}"/><rect x="${x - 21}" y="${y - 6}" width="42" height="7" rx="3" fill="${f}"/><rect x="${x - 24}" y="${y}" width="48" height="13" rx="8" fill="${c}"/>`;
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Макаронс">
-    <ellipse cx="100" cy="164" rx="92" ry="16" fill="#c9a24a" opacity=".5"/><ellipse cx="100" cy="160" rx="92" ry="16" fill="#e9c872"/>
-    ${mac(62, 138, '#f6b8c4', '#fff6ee')}${mac(138, 138, '#a9c99c', '#fff6ee')}${mac(100, 112, '#f7cf86', '#fff6ee')}${mac(100, 150, '#c3b5e3', '#fff6ee')}</svg>`;
-}
-
-/* ---------- Каталог ---------- */
-
 const FILLINGS = ['Ванильно-ягодная', 'Шоколадная', 'Красный бархат', 'Фисташка-малина', 'Медовая'];
 
 const CATS = ['Все', 'Бенто-торты', 'Торты', 'Капкейки', 'Пирожные'];
@@ -102,12 +16,8 @@ const photo = (f, alt) => `<img src="assets/img/${f}" alt="${alt}" loading="lazy
 const ITEMS = [
   { id: 'b1', cat: 'Бенто-торты', name: 'Бенто «С днём рождения»', price: 1700, tint: '#fdebe4', sizes: BENTO,
     art: photo('bento-dr.jpg', 'Бенто-торт «С днём рождения»') },
-  { id: 'b2', cat: 'Бенто-торты', name: 'Бенто «Маме»', price: 1500, tint: '#eaf1e4', sizes: BENTO,
-    art: cake({ side: '#fff7e9', top: '#fffdf6', topping: 'rosettes', label: 'Маме', size: 20 }) },
-  { id: 'b3', cat: 'Бенто-торты', name: 'Бенто «Ягодный»', price: 1600, tint: '#e8eefb', sizes: BENTO,
-    art: cake({ side: '#fff3ea', top: '#fffaf4', topping: 'berries' }) },
-  { id: 'b4', cat: 'Бенто-торты', name: 'Бенто «Сердечки»', price: 1700, tint: '#fbe4e4', sizes: BENTO,
-    art: cake({ side: '#fde6e9', top: '#fff2f4', topping: 'hearts' }) },
+  { id: 'b2', cat: 'Бенто-торты', name: 'Бенто «Маме»', price: 1800, tint: '#fdebe4', sizes: BENTO,
+    art: photo('bento-mame.jpg', 'Бенто-торт «Маме» с клубникой') },
   { id: 't1', cat: 'Торты', name: 'Торт «Клубничный фрезье»', price: 3400, tint: '#fbe6df', sizes: BIG,
     art: photo('klubnichnyj.jpg', 'Торт с клубникой и кремом') },
   { id: 't2', cat: 'Торты', name: 'Торт «Фисташковый»', price: 3600, tint: '#e6efdc', sizes: BIG,
@@ -121,7 +31,7 @@ const ITEMS = [
   { id: 'c1', cat: 'Капкейки', name: 'Капкейки ягодные, 6 шт', price: 1650, tint: '#f4e9f3',
     sizes: [{ label: '6 шт', k: 1 }, { label: '9 шт', k: 1.45 }], art: photo('kapkejki.jpg', 'Капкейки с клубникой и черникой') },
   { id: 'p1', cat: 'Пирожные', name: 'Макаронс, 6 шт', price: 1200, tint: '#f3ecfa',
-    sizes: [{ label: '6 шт', k: 1 }, { label: '12 шт', k: 1.9 }], art: macarons() },
+    sizes: [{ label: '6 шт', k: 1 }, { label: '12 шт', k: 1.9 }], art: photo('makaronc.jpg', 'Макаронс в коробках') },
 ];
 
 /* ---------- Экран ---------- */
@@ -129,7 +39,7 @@ const ITEMS = [
 const $ = (s) => document.querySelector(s);
 const money = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
 
-$('#heroArt').innerHTML = cake({ side: '#fde6e9', top: '#fff3f5', topping: 'berries', tall: true, layer: '#fff', drip: '#fff3f5' });
+$('#heroArt').innerHTML = photo('bento-mame.jpg', 'Бенто-торт с клубникой');
 
 let cat = 'Все';
 
